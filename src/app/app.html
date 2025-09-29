@@ -1,0 +1,18 @@
+<h1>Quiz App</h1>
+
+<div *ngIf="!finished()">
+  <p>{{ questions[currentIndex()].question }}</p>
+  <ul>
+    <li *ngFor="let option of questions[currentIndex()].options">
+      <label>
+        <input type="radio" name="option" [value]="option" (change)="selectedOption.set(option)" />
+        {{ option }}
+      </label>
+    </li>
+  </ul>
+  <button (click)="nextQuestion()">Next</button>
+</div>
+
+<div *ngIf="finished()">
+  <h2>Your Score: {{ score() }}/{{ questions.length }}</h2>
+</div>
